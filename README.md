@@ -26,7 +26,8 @@ Leave out `--test` to use it outside tests.
 |---|---|
 | People | `person`, `numbered_person`, `name`, `first_name`, `last_name`, `username`, `email`, `phone` |
 | Places | `address` |
-| Companies | `company` |
+| Companies | `company`, `job_title` |
+| Products | `product` |
 | Dates | `date_between` |
 | Text | `word`, `sentence`, `paragraph` |
 | Your own lists | `one_of` |
@@ -34,6 +35,8 @@ Leave out `--test` to use it outside tests.
 
 The parts of a record agree: a person's email comes from their name, and a ZIP code belongs to its
 city. Emails use domains reserved for examples, and phone numbers use a block reserved for fiction.
+
+For a price, draw whole cents with `t.uint_span(499, 9999)`.
 
 ## Filling a table
 

@@ -1,0 +1,23 @@
+namespace sham
+
+/// A size, a material and an item, such as `Small Oak Table`.
+pub fn product(mut t: std.Tape) -> str {
+    let size = one_of(mut t, PRODUCT_SIZES)
+    let material = one_of(mut t, PRODUCT_MATERIALS)
+    let item = one_of(mut t, PRODUCT_ITEMS)
+    "$size $material $item"
+}
+
+// Simplest first, for test shrinking.
+
+priv const PRODUCT_SIZES: [str; 5] = ["Big", "Mini", "Small", "Large", "Compact"]
+
+priv const PRODUCT_MATERIALS: [str; 11] = [
+    "Oak", "Pine", "Brass", "Glass", "Maple", "Steel", "Bamboo", "Copper", "Marble", "Walnut",
+    "Aluminum",
+]
+
+priv const PRODUCT_ITEMS: [str; 16] = [
+    "Box", "Bowl", "Lamp", "Tray", "Vase", "Bench", "Chair", "Clock", "Shelf", "Stool",
+    "Table", "Planter", "Bookend", "Coaster", "Candlestick", "Picture Frame",
+]

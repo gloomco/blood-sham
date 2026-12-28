@@ -12,6 +12,20 @@ pub fn company(mut t: std.Tape) -> str {
     "${capitalized(picked_word)} $company_kind"
 }
 
+/// A level and a role, such as `Senior Designer`.
+pub fn job_title(mut t: std.Tape) -> str {
+    let level = one_of(mut t, JOB_LEVELS)
+    let role = one_of(mut t, JOB_ROLES)
+    "$level $role"
+}
+
 // Simplest first, for test shrinking.
 
 priv const COMPANY_KINDS: [str; 8] = ["Co", "Labs", "Works", "Group", "Studio", "Supply", "Partners", "Industries"]
+
+priv const JOB_LEVELS: [str; 5] = ["Lead", "Junior", "Senior", "Assistant", "Associate"]
+
+priv const JOB_ROLES: [str; 20] = [
+    "Chef", "Buyer", "Nurse", "Editor", "Analyst", "Planner", "Trainer", "Designer", "Engineer", "Architect",
+    "Developer", "Recruiter", "Accountant", "Consultant", "Researcher", "Technician", "Coordinator", "Electrician", "Photographer", "Administrator",
+]
