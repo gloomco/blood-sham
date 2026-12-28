@@ -15,6 +15,16 @@ test "a tape of zeros gives the simplest person" {
     assert p.email == "al.li1@example.com"
 }
 
+test "one_of_weighted gives each entry exactly its share of draws" {
+    let items = [("often", 3u64), ("never", 0), ("rare", 1)]
+    let drawn: Vec<str> = []
+    for draw in 0..4u64 {
+        let t = std.Tape.replaying([draw])
+        drawn.push(one_of_weighted(mut t, items))
+    }
+    assert drawn == ["often", "often", "often", "rare"]
+}
+
 test "chance is true for exactly its percentage of draws" {
     for percent in 0..101u64 {
         let hits = 0u64

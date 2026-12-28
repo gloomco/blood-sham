@@ -8,6 +8,18 @@ pub fn seeded(seed: u64) -> std.Tape { std.tape.fresh(seed) }
 /// One of `items`, which must not be empty. A failing test shrinks towards the first.
 pub fn one_of<T: std.Clone>(mut t: std.Tape, items: [T]) -> T requires items.len() > 0 { items[t.pick(items.len())].clone() }
 
+/// One of `items`, each paired with its weight: with weights 3 and 1, the first comes up three
+/// times as often. A failing test shrinks towards the first entry with a weight above 0.
+pub fn one_of_weighted<T: std.Clone>(mut t: std.Tape, items: [(T, u64)]) -> T requires total_weight(items) > 0 {
+    let left = t.pick(total_weight(items))
+    let i = 0u64
+    while left >= items[i].1 {
+        left = left - items[i].1
+        i = i + 1
+    }
+    items[i].0.clone()
+}
+
 /// True `percent`% of the time. A failing test shrinks towards false, except at 100.
 pub fn chance(mut t: std.Tape, percent: u64) -> bool requires percent <= 100 { t.pick(100) >= 100 - percent }
 
@@ -25,4 +37,10 @@ pub fn shuffled<T: std.Clone>(mut t: std.Tape, items: [T]) -> Vec<T> {
 /// towards the first `n`.
 pub fn some_of<T: std.Clone>(mut t: std.Tape, items: [T], n: u64) -> Vec<T> requires n <= items.len() {
     shuffled(mut t, items).slice(0, n)
+}
+
+priv fn total_weight<T>(items: [(T, u64)]) -> u64 {
+    let total = 0u64
+    for item in items { total = total + item.1 }
+    total
 }

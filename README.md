@@ -30,7 +30,7 @@ Leave out `--test` to use it outside tests.
 | Products | `product` |
 | Dates | `date_between` |
 | Text | `word`, `title`, `sentence`, `paragraph` |
-| Your own lists | `one_of` |
+| Your own lists | `one_of`, `one_of_weighted` |
 | Names that break things | `awkward_name`, such as `Al O'Brien` or `山田 太郎` |
 
 The parts of a record agree: a person's email comes from their name, and a ZIP code belongs to its
