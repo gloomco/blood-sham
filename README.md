@@ -15,7 +15,7 @@ Blood is pre-alpha and changes between releases. This version is tested with Blo
 ## Install
 
 ```sh
-blood pkg add github:griggsjared/sham-blood --branch main --name sham --test
+blood pkg add github:griggsjared/blood-sham --branch main --name sham --test
 ```
 
 Leave out `--test` to use it outside tests.
