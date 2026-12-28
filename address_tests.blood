@@ -1,6 +1,15 @@
 namespace sham
 
-test "the simplest address is 1 Oak St" {
+test "the simplest address is 1 Oak St with no unit" {
     let t = std.tape.zeros()
-    assert address(mut t).street == "1 Oak St"
+    let a = address(mut t)
+    assert a.street == "1 Oak St"
+    assert a.unit == ""
+}
+
+test "about one address in four has a unit" {
+    let t = seeded(42)
+    let with_unit = 0u64
+    for _ in 0..1000u64 { if address(mut t).unit != "" { with_unit = with_unit + 1 } }
+    assert with_unit > 200 && with_unit < 300
 }

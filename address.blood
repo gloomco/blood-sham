@@ -1,9 +1,11 @@
 namespace sham
 
 /// A made-up street in a real United States city, with a state and ZIP code that belong to it.
+/// About one in four has a `unit`, such as `Apt 12`; for the rest, `unit` is empty.
 @derive(Eq, Show)
 pub struct Address {
     pub street: str
+    pub unit: str
     pub city: str
     pub state: str
     pub zip: str
@@ -14,7 +16,11 @@ pub fn address(mut t: std.Tape) -> Address {
     let street = one_of(mut t, STREETS)
     let street_kind = one_of(mut t, STREET_KINDS)
     let (city, state, zip) = one_of(mut t, PLACES)
-    Address { street: "$number $street $street_kind", city, state, zip }
+    let unit = if chance(mut t, 25) {
+        let unit_kind = one_of(mut t, UNIT_KINDS)
+        "$unit_kind ${t.uint_span(1, 400)}"
+    } else { "" }
+    Address { street: "$number $street $street_kind", unit, city, state, zip }
 }
 
 // Simplest first, for test shrinking.
@@ -26,6 +32,8 @@ priv const STREETS: [str; 24] = [
 ]
 
 priv const STREET_KINDS: [str; 6] = ["St", "Rd", "Ave", "Lane", "Drive", "Boulevard"]
+
+priv const UNIT_KINDS: [str; 3] = ["Apt", "Unit", "Suite"]
 
 priv const PLACES: [(str, str, str); 24] = [
     ("Reno", "NV", "89501"),
