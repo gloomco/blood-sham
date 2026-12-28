@@ -1,0 +1,90 @@
+namespace sham
+
+// Each list starts with its simplest entry, because a failing test shrinks towards the first.
+
+priv const FIRST_NAMES: [str; 60] = [
+    "Al", "Bo", "Ada", "Ana", "Ben", "Eve", "Ian", "Kai", "Leo", "Mia",
+    "Amir", "Cleo", "Dara", "Emma", "Finn", "Hugo", "Iris", "Jude", "Lena", "Nora",
+    "Omar", "Rosa", "Theo", "Yuki", "Aisha", "Bruno", "Chloe", "Diego", "Elena", "Farid",
+    "Grace", "Hana", "Isaac", "Jonas", "Keiko", "Lucas", "Maya", "Nadia", "Oscar", "Priya",
+    "Quinn", "Ravi", "Sofia", "Tariq", "Uma", "Victor", "Wendy", "Xavier", "Yara", "Zoe",
+    "Beatriz", "Camille", "Dmitri", "Gabriel", "Ingrid", "Katarina", "Mohammed", "Sebastian", "Valentina", "Maximiliana",
+]
+
+priv const LAST_NAMES: [str; 60] = [
+    "Li", "Ng", "Fox", "Kim", "Lee", "Roy", "Bell", "Cruz", "Diaz", "Khan",
+    "Lund", "Moss", "Park", "Reed", "Sato", "Shah", "Silva", "Stone", "Tran", "Wolf",
+    "Adams", "Bauer", "Costa", "Dubois", "Evans", "Fischer", "Garcia", "Haddad", "Ito", "Jensen",
+    "Kaur", "Lopez", "Marsh", "Novak", "Okafor", "Patel", "Quist", "Rossi", "Singh", "Tanaka",
+    "Usman", "Varga", "Walsh", "Yilmaz", "Zhang", "Abebe", "Brennan", "Castillo", "Eriksson", "Fernandez",
+    "Goldberg", "Hernandez", "Ivanova", "Kowalski", "Lindqvist", "Mbeki", "Papadopoulos", "Richardson", "Stephanopoulos", "Featherstonehaugh",
+]
+
+priv const AWKWARD_NAMES: [str; 14] = [
+    "O",
+    "Al O'Brien",
+    "Ana-Lucia Smith-Jones",
+    "Zoë Müller",
+    "Nguyễn Thị Hương",
+    "Ludwig van der Berg",
+    "Null",
+    "James True III",
+    "Björk Guðmundsdóttir",
+    "José María de la Cruz y Gómez",
+    "山田 太郎",
+    "محمد علي",
+    "Анна Иванова",
+    "Hubert Wolfeschlegelsteinhausenbergerdorff Featherstonehaugh-Cholmondeley",
+]
+
+priv const EMAIL_DOMAINS: [str; 3] = ["example.com", "example.org", "example.net"]
+
+priv const AREA_CODES: [str; 10] = ["212", "206", "303", "312", "404", "415", "512", "617", "702", "808"]
+
+priv const STREETS: [str; 24] = [
+    "Oak", "Elm", "Main", "Park", "Lake", "Hill", "Mill", "Pine", "Cedar", "Maple",
+    "River", "Birch", "Church", "Garden", "Harbor", "Meadow", "Orchard", "Prospect", "Railroad", "Spring",
+    "Sunset", "Willow", "Washington", "Martin Luther King Jr",
+]
+
+priv const STREET_KINDS: [str; 6] = ["St", "Rd", "Ave", "Lane", "Drive", "Boulevard"]
+
+priv const PLACES: [(str, str, str); 24] = [
+    ("Reno", "NV", "89501"),
+    ("Boise", "ID", "83702"),
+    ("Miami", "FL", "33130"),
+    ("Omaha", "NE", "68102"),
+    ("Tampa", "FL", "33602"),
+    ("Tulsa", "OK", "74103"),
+    ("Albany", "NY", "12207"),
+    ("Austin", "TX", "78701"),
+    ("Boston", "MA", "02108"),
+    ("Denver", "CO", "80202"),
+    ("Atlanta", "GA", "30303"),
+    ("Buffalo", "NY", "14202"),
+    ("Chicago", "IL", "60601"),
+    ("Detroit", "MI", "48226"),
+    ("Madison", "WI", "53703"),
+    ("Phoenix", "AZ", "85004"),
+    ("Seattle", "WA", "98101"),
+    ("Portland", "OR", "97201"),
+    ("Honolulu", "HI", "96813"),
+    ("Nashville", "TN", "37203"),
+    ("Burlington", "VT", "05401"),
+    ("Pittsburgh", "PA", "15222"),
+    ("Philadelphia", "PA", "19103"),
+    ("Salt Lake City", "UT", "84101"),
+]
+
+priv const COMPANY_KINDS: [str; 8] = ["Co", "Labs", "Works", "Group", "Studio", "Supply", "Partners", "Industries"]
+
+priv const WORDS: [str; 80] = [
+    "a", "the", "and", "with", "from", "over", "under", "near", "old", "new",
+    "red", "blue", "warm", "cold", "small", "quiet", "bright", "early", "late", "open",
+    "bird", "boat", "book", "bread", "bridge", "candle", "chair", "city", "cloud", "coffee",
+    "door", "field", "fire", "forest", "garden", "glass", "harbor", "hill", "house", "island",
+    "kettle", "ladder", "lamp", "letter", "market", "mirror", "morning", "mountain", "music", "orange",
+    "paper", "pocket", "rain", "river", "road", "salt", "shadow", "ship", "silver", "snow",
+    "song", "station", "stone", "street", "summer", "table", "thread", "ticket", "train", "valley",
+    "village", "wagon", "water", "window", "winter", "carries", "finds", "follows", "keeps", "remembers",
+]
