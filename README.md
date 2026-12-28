@@ -29,7 +29,7 @@ Leave out `--test` to use it outside tests.
 | Companies | `company`, `job_title` |
 | Products | `product` |
 | Dates | `date_between` |
-| Text | `word`, `sentence`, `paragraph` |
+| Text | `word`, `title`, `sentence`, `paragraph` |
 | Your own lists | `one_of` |
 | Names that break things | `awkward_name`, such as `Al O'Brien` or `山田 太郎` |
 

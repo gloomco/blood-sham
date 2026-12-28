@@ -7,3 +7,19 @@ test "sentences start with a capital and end with a full stop" (seed: u64, mut t
     let words = text.split(" ").len()
     assert words >= 4 && words <= 12
 }
+
+test "titles are two or three words, each with a capital" (seed: u64, mut t: std.Tape) {
+    let words = title(mut t).split(" ")
+    assert words.len() == 2 || words.len() == 3
+    for w in words { assert w.byte(0) >= 'A' && w.byte(0) <= 'Z' }
+}
+
+test "every listed word can be drawn" {
+    let count = TEXT_SMALL_WORDS.len() + TEXT_ADJECTIVES.len() + TEXT_NOUNS.len() + TEXT_VERBS.len()
+    let seen: Set<str> = Set.new()
+    for i in 0..count {
+        let t = std.Tape.replaying([i])
+        let _ = seen.insert(word(mut t))
+    }
+    assert seen.len() == count
+}

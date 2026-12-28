@@ -1,6 +1,20 @@
 namespace sham
 
-pub fn word(mut t: std.Tape) -> str { one_of(mut t, WORDS) }
+pub fn word(mut t: std.Tape) -> str {
+    let i = t.pick(TEXT_SMALL_WORDS.len() + TEXT_ADJECTIVES.len() + TEXT_NOUNS.len() + TEXT_VERBS.len())
+    if i < TEXT_SMALL_WORDS.len() { return TEXT_SMALL_WORDS[i].clone() }
+    i = i - TEXT_SMALL_WORDS.len()
+    if i < TEXT_ADJECTIVES.len() { return TEXT_ADJECTIVES[i].clone() }
+    i = i - TEXT_ADJECTIVES.len()
+    if i < TEXT_NOUNS.len() { TEXT_NOUNS[i].clone() } else { TEXT_VERBS[i - TEXT_NOUNS.len()].clone() }
+}
+
+/// An adjective and one or two nouns, such as `Quiet Harbor` or `Quiet Harbor Morning`.
+pub fn title(mut t: std.Tape) -> str {
+    let adjective = capitalized(one_of(mut t, TEXT_ADJECTIVES))
+    let noun = capitalized(one_of(mut t, TEXT_NOUNS))
+    if t.bool() { "$adjective $noun ${capitalized(one_of(mut t, TEXT_NOUNS))}" } else { "$adjective $noun" }
+}
 
 /// Four to twelve words with a capital and a full stop. It reads as English words, not as sense.
 pub fn sentence(mut t: std.Tape) -> str {
@@ -14,18 +28,25 @@ pub fn paragraph(mut t: std.Tape) -> str {
     std.text.join(sentences, " ")
 }
 
-/// `text` must start with an ASCII letter, as every entry in `WORDS` does.
+/// `text` must start with an ASCII letter, as every word in the lists below does.
 priv fn capitalized(text: str) -> str { "${text[0..1].clone().ascii_upper_str()}${text[1..text.len()]}" }
 
-// Simplest first, for test shrinking.
+// Simplest first in each list, for test shrinking; `word` takes the lists in this order.
 
-priv const WORDS: [str; 80] = [
-    "a", "the", "and", "with", "from", "over", "under", "near", "old", "new",
-    "red", "blue", "warm", "cold", "small", "quiet", "bright", "early", "late", "open",
+priv const TEXT_SMALL_WORDS: [str; 8] = ["a", "the", "and", "with", "from", "over", "under", "near"]
+
+priv const TEXT_ADJECTIVES: [str; 12] = [
+    "old", "new", "red", "blue", "warm", "cold", "small", "quiet", "bright", "early",
+    "late", "open",
+]
+
+priv const TEXT_NOUNS: [str; 55] = [
     "bird", "boat", "book", "bread", "bridge", "candle", "chair", "city", "cloud", "coffee",
     "door", "field", "fire", "forest", "garden", "glass", "harbor", "hill", "house", "island",
     "kettle", "ladder", "lamp", "letter", "market", "mirror", "morning", "mountain", "music", "orange",
     "paper", "pocket", "rain", "river", "road", "salt", "shadow", "ship", "silver", "snow",
     "song", "station", "stone", "street", "summer", "table", "thread", "ticket", "train", "valley",
-    "village", "wagon", "water", "window", "winter", "carries", "finds", "follows", "keeps", "remembers",
+    "village", "wagon", "water", "window", "winter",
 ]
+
+priv const TEXT_VERBS: [str; 5] = ["carries", "finds", "follows", "keeps", "remembers"]
