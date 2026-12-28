@@ -28,19 +28,27 @@ pub fn awkward_name(mut t: std.Tape) -> str { one_of(mut t, AWKWARD_NAMES) }
 pub fn person(mut t: std.Tape) -> Person {
     let first = first_name(mut t)
     let last = last_name(mut t)
-    let username = username_for(mut t, first, last)
-    Person { email: "$username@${email_domain(mut t)}", phone: phone(mut t), first_name: first, last_name: last, username }
+    let number = t.uint_span(1, 999)
+    person_for(mut t, move first, move last, number)
+}
+
+/// Like `person`, but the username ends in `row`, such as `emma.lopez12`: a different row always
+/// gives a different username and email. `person`, `username` and `email` can still clash with them.
+pub fn numbered_person(mut t: std.Tape, row: u64) -> Person {
+    let first = first_name(mut t)
+    let last = last_name(mut t)
+    person_for(mut t, move first, move last, row)
 }
 
 /// Lower-case letters, a dot and a number, such as `elena.marsh42`. Two calls can give the same one.
 pub fn username(mut t: std.Tape) -> str {
     let first = first_name(mut t)
     let last = last_name(mut t)
-    username_for(mut t, first, last)
+    username_for(first, last, t.uint_span(1, 999))
 }
 
 /// An address at a domain reserved for examples, so mail to it reaches nobody. Two calls can give
-/// the same one: for a column that must be unique, add a row number.
+/// the same one: for a column that must be unique, use `numbered_person`.
 pub fn email(mut t: std.Tape) -> str {
     let user = username(mut t)
     "$user@${email_domain(mut t)}"
@@ -52,8 +60,13 @@ pub fn phone(mut t: std.Tape) -> str {
     "($area) 555-01${two_digits(t.pick(100))}"
 }
 
-priv fn username_for(mut t: std.Tape, first: str, last: str) -> str {
-    "${first.ascii_lower_str()}.${last.ascii_lower_str()}${t.uint_span(1, 999)}"
+priv fn person_for(mut t: std.Tape, move first: str, move last: str, number: u64) -> Person {
+    let username = username_for(first, last, number)
+    Person { email: "$username@${email_domain(mut t)}", phone: phone(mut t), first_name: first, last_name: last, username }
+}
+
+priv fn username_for(first: str, last: str, number: u64) -> str {
+    "${first.ascii_lower_str()}.${last.ascii_lower_str()}$number"
 }
 
 priv fn email_domain(mut t: std.Tape) -> str { one_of(mut t, EMAIL_DOMAINS) }
@@ -71,6 +84,7 @@ priv const FIRST_NAMES: [str; 60] = [
     "Beatriz", "Camille", "Dmitri", "Gabriel", "Ingrid", "Katarina", "Mohammed", "Sebastian", "Valentina", "Maximiliana",
 ]
 
+// No entry may end in a digit, or `numbered_person` could repeat a username.
 priv const LAST_NAMES: [str; 60] = [
     "Li", "Ng", "Fox", "Kim", "Lee", "Roy", "Bell", "Cruz", "Diaz", "Khan",
     "Lund", "Moss", "Park", "Reed", "Sato", "Shah", "Silva", "Stone", "Tran", "Wolf",

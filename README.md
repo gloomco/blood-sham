@@ -24,7 +24,7 @@ Leave out `--test` to use it outside tests.
 
 | Kind | Functions |
 |---|---|
-| People | `person`, `name`, `first_name`, `last_name`, `username`, `email`, `phone` |
+| People | `person`, `numbered_person`, `name`, `first_name`, `last_name`, `username`, `email`, `phone` |
 | Places | `address` |
 | Companies | `company` |
 | Dates | `date_between` |
@@ -34,6 +34,20 @@ Leave out `--test` to use it outside tests.
 
 The parts of a record agree: a person's email comes from their name, and a ZIP code belongs to its
 city. Emails use domains reserved for examples, and phone numbers use a block reserved for fiction.
+
+## Filling a table
+
+Where usernames or emails must be unique, give each person a different row number:
+
+```blood
+let t = sham.seeded(42)
+for row in 1..101u64 {
+    let p = sham.numbered_person(mut t, row)
+    insert(p.username, p.email)    // row 1: "emma.lopez1", "emma.lopez1@example.com"
+}
+```
+
+Do not add values from `person`, `username` or `email` to the same unique column, as they can clash.
 
 ## In tests
 
@@ -51,7 +65,8 @@ If only a long last name breaks this, the failure is reported for `Al Feathersto
 
 ## Limits
 
-- Values can repeat, emails included. Add a row number where they must be unique.
+- Values can repeat, emails included. For unique usernames and emails, see
+  [Filling a table](#filling-a-table).
 - Addresses and phone numbers are for the United States only.
 - Do not use it for passwords or keys.
 

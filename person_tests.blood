@@ -6,6 +6,21 @@ test "a person's username and email come from their name" (seed: u64, mut t: std
     assert p.email.starts_with("${p.username}@example.")
 }
 
+test "numbered people with the same name never share a username or email" {
+    let t = std.tape.zeros()
+    let usernames: Set<str> = Set.new()
+    let emails: Set<str> = Set.new()
+    for row in 0..1000u64 {
+        let p = numbered_person(mut t, row)
+        assert p.first_name == "Al" && p.last_name == "Li"
+        let _ = usernames.insert(p.username)
+        let _ = emails.insert(p.email)
+    }
+    assert usernames.len() == 1000
+    assert emails.len() == 1000
+    assert numbered_person(mut t, 12).username == "al.li12"
+}
+
 test "emails need no quoting and only use reserved domains" (seed: u64, mut t: std.Tape) {
     let parts = email(mut t).split("@")
     assert parts.len() == 2
