@@ -8,3 +8,26 @@ pub fn seeded(seed: u64) -> std.Tape { std.tape.fresh(seed) }
 
 /// One of `items`, which must not be empty. A failing test shrinks towards the first.
 pub fn one_of<T: std.Clone>(mut t: std.Tape, items: [T]) -> T requires items.len() > 0 { items[t.pick(items.len())].clone() }
+
+/// True `percent`% of the time. 0 is always false and 100 is always true; the simplest
+/// tape shrinks towards false, except at 100.
+pub fn chance(mut t: std.Tape, percent: u64) -> bool requires percent <= 100 { t.pick(100) >= 100 - percent }
+
+/// A copy of `items` with each entry exactly once, reordered; a zeros tape keeps the
+/// original order.
+pub fn shuffled<T: std.Clone>(mut t: std.Tape, items: [T]) -> Vec<T> {
+    let copy = std.slice.to_vec(items)
+    for i in 0..items.len() {
+        if i + 1 < items.len() {
+            let j = i + t.pick(items.len() - i)
+            copy.swap(i, j)
+        }
+    }
+    copy
+}
+
+/// `n` entries at different positions in `items`, in shuffled order; `n` = 0 gives an
+/// empty list.
+pub fn some_of<T: std.Clone>(mut t: std.Tape, items: [T], n: u64) -> Vec<T> requires n <= items.len() {
+    shuffled(mut t, items).slice(0, n)
+}

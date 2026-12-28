@@ -14,3 +14,59 @@ test "a tape of zeros gives the simplest person" {
     let p = person(mut t)
     assert p.email == "al.li1@example.com"
 }
+
+test "chance is always false at 0 percent and always true at 100 percent" {
+    let t = seeded(42)
+    assert !chance(mut t, 0)
+    assert chance(mut t, 100)
+    let z = std.tape.zeros()
+    assert !chance(mut z, 50)
+    assert chance(mut z, 100)
+    let saw_true = false
+    let saw_false = false
+    for _ in 0..200u64 {
+        if chance(mut t, 50) { saw_true = true } else { saw_false = true }
+    }
+    assert saw_true && saw_false
+}
+
+test "shuffled keeps every entry once and leaves the input unchanged" {
+    let items = ["Ada", "Ben", "Cleo", "Dara"]
+    let before = std.slice.to_vec(items)
+    let t = seeded(42)
+    let s = shuffled(mut t, items)
+    assert s.len() == items.len()
+    for x in items {
+        let count = 0u64
+        for y in s.view_of() { if y == x { count = count + 1 } }
+        assert count == 1
+    }
+    for i in 0..items.len() { assert items[i] == before[i] }
+    let reordered = false
+    for seed in 0..10u64 {
+        let ts = seeded(seed)
+        let other = shuffled(mut ts, items)
+        for i in 0..items.len() { if other[i] != items[i] { reordered = true } }
+    }
+    assert reordered
+    let empty: [str; 0] = []
+    let t2 = seeded(42)
+    assert shuffled(mut t2, empty).is_empty()
+}
+
+test "some_of gives different entries from the list" {
+    let items = ["Ada", "Ben", "Cleo", "Dara"]
+    let t = seeded(42)
+    let picked = some_of(mut t, items, 2)
+    assert picked.len() == 2
+    assert picked[0] != picked[1]
+    let empty = some_of(mut t, items, 0)
+    assert empty.is_empty()
+}
+
+test "the simplest tape keeps the original order" {
+    let items = ["Ada", "Ben", "Cleo", "Dara"]
+    let t = std.tape.zeros()
+    let s = shuffled(mut t, items)
+    for i in 0..items.len() { assert s[i] == items[i] }
+}
