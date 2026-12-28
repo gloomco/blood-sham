@@ -1,0 +1,6 @@
+namespace sham
+
+test "the simplest address is 1 Oak St" {
+    let t = std.tape.zeros()
+    assert address(mut t).street == "1 Oak St"
+}

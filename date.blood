@@ -1,0 +1,8 @@
+namespace sham
+
+/// A date from `first` to `last`, both included. A failing test shrinks towards `first`.
+pub fn date_between(mut t: std.Tape, first: std.time.Date, last: std.time.Date) -> std.time.Date requires first <= last {
+    let start = std.time.days_from_civil(first)
+    let days = (std.time.days_from_civil(last) - start).to_u64()
+    std.time.civil_from_days(start + t.uint_span(0, days).to_i64())
+}

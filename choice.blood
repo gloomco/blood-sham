@@ -1,0 +1,10 @@
+namespace sham
+
+/// A `std.Tape` source for this library's functions. Given the same calls in the same
+/// order, the same seed gives the same data, until a list, its order, the draws a
+/// function makes, or the underlying seeded tape changes. Pass your own tape in tests
+/// to shrink a failure. Not for passwords or keys.
+pub fn seeded(seed: u64) -> std.Tape { std.tape.fresh(seed) }
+
+/// One of `items`, which must not be empty. A failing test shrinks towards the first.
+pub fn one_of<T: std.Clone>(mut t: std.Tape, items: [T]) -> T requires items.len() > 0 { items[t.pick(items.len())].clone() }

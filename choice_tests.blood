@@ -1,0 +1,16 @@
+namespace sham
+
+test "the same seed repeats, seed 43 differs from 42" {
+    let a = seeded(42)
+    let b = seeded(42)
+    let c = seeded(43)
+    let first = [person(mut a) for _ in 0..20u64]
+    assert first == [person(mut b) for _ in 0..20u64]
+    assert first != [person(mut c) for _ in 0..20u64]
+}
+
+test "a tape of zeros gives the simplest person" {
+    let t = std.tape.zeros()
+    let p = person(mut t)
+    assert p.email == "al.li1@example.com"
+}

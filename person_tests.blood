@@ -1,0 +1,20 @@
+namespace sham
+
+test "a person's username and email come from their name" (seed: u64, mut t: std.Tape) {
+    let p = person(mut t)
+    assert p.username.starts_with("${p.first_name.ascii_lower_str()}.${p.last_name.ascii_lower_str()}")
+    assert p.email.starts_with("${p.username}@example.")
+}
+
+test "emails need no quoting and only use reserved domains" (seed: u64, mut t: std.Tape) {
+    let parts = email(mut t).split("@")
+    assert parts.len() == 2
+    assert parts[1] == "example.com" || parts[1] == "example.org" || parts[1] == "example.net"
+    for b in std.bytes.of_str(parts[0]) { assert (b >= 'a' && b <= 'z') || (b >= '0' && b <= '9') || b == '.' }
+}
+
+test "phone numbers stay in the block reserved for fiction" (seed: u64, mut t: std.Tape) {
+    let number = phone(mut t)
+    assert number.len() == 14
+    assert number[5..12] == " 555-01"
+}

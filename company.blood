@@ -1,0 +1,17 @@
+namespace sham
+
+/// A company name, such as `Marsh & Okafor` or `Harbor Labs`.
+pub fn company(mut t: std.Tape) -> str {
+    if t.bool() {
+        let first = last_name(mut t)
+        let second = last_name(mut t)
+        return "$first & $second"
+    }
+    let picked_word = word(mut t)
+    let company_kind = one_of(mut t, COMPANY_KINDS)
+    "${capitalized(picked_word)} $company_kind"
+}
+
+// Simplest first, for test shrinking.
+
+priv const COMPANY_KINDS: [str; 8] = ["Co", "Labs", "Works", "Group", "Studio", "Supply", "Partners", "Industries"]

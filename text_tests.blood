@@ -1,0 +1,9 @@
+namespace sham
+
+test "sentences start with a capital and end with a full stop" (seed: u64, mut t: std.Tape) {
+    let text = sentence(mut t)
+    assert text.byte(0) >= 'A' && text.byte(0) <= 'Z'
+    assert text.ends_with(".")
+    let words = text.split(" ").len()
+    assert words >= 4 && words <= 12
+}

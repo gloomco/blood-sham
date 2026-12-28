@@ -1,0 +1,12 @@
+namespace sham
+
+test "dates cover the whole range and never leave it" {
+    let t = seeded(1)
+    let first = std.time.parse_date("2028-02-28")?
+    let last = std.time.parse_date("2028-03-01")?
+    let seen: Set<str> = Set.new()
+    for _ in 0..200u64 { let _ = seen.insert(std.time.format_date(date_between(mut t, first, last))) }
+    assert seen.len() == 3
+    assert seen.contains("2028-02-28") && seen.contains("2028-02-29") && seen.contains("2028-03-01")
+    assert date_between(mut t, first, first) == first
+}

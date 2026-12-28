@@ -1,0 +1,55 @@
+namespace sham
+
+/// A made-up street in a real United States city, with a state and ZIP code that belong to it.
+@derive(Eq, Show)
+pub struct Address {
+    pub street: str
+    pub city: str
+    pub state: str
+    pub zip: str
+}
+
+pub fn address(mut t: std.Tape) -> Address {
+    let number = t.uint_span(1, 9999)
+    let street = one_of(mut t, STREETS)
+    let street_kind = one_of(mut t, STREET_KINDS)
+    let (city, state, zip) = one_of(mut t, PLACES)
+    Address { street: "$number $street $street_kind", city, state, zip }
+}
+
+// Simplest first, for test shrinking.
+
+priv const STREETS: [str; 24] = [
+    "Oak", "Elm", "Main", "Park", "Lake", "Hill", "Mill", "Pine", "Cedar", "Maple",
+    "River", "Birch", "Church", "Garden", "Harbor", "Meadow", "Orchard", "Prospect", "Railroad", "Spring",
+    "Sunset", "Willow", "Washington", "Martin Luther King Jr",
+]
+
+priv const STREET_KINDS: [str; 6] = ["St", "Rd", "Ave", "Lane", "Drive", "Boulevard"]
+
+priv const PLACES: [(str, str, str); 24] = [
+    ("Reno", "NV", "89501"),
+    ("Boise", "ID", "83702"),
+    ("Miami", "FL", "33130"),
+    ("Omaha", "NE", "68102"),
+    ("Tampa", "FL", "33602"),
+    ("Tulsa", "OK", "74103"),
+    ("Albany", "NY", "12207"),
+    ("Austin", "TX", "78701"),
+    ("Boston", "MA", "02108"),
+    ("Denver", "CO", "80202"),
+    ("Atlanta", "GA", "30303"),
+    ("Buffalo", "NY", "14202"),
+    ("Chicago", "IL", "60601"),
+    ("Detroit", "MI", "48226"),
+    ("Madison", "WI", "53703"),
+    ("Phoenix", "AZ", "85004"),
+    ("Seattle", "WA", "98101"),
+    ("Portland", "OR", "97201"),
+    ("Honolulu", "HI", "96813"),
+    ("Nashville", "TN", "37203"),
+    ("Burlington", "VT", "05401"),
+    ("Pittsburgh", "PA", "15222"),
+    ("Philadelphia", "PA", "19103"),
+    ("Salt Lake City", "UT", "84101"),
+]

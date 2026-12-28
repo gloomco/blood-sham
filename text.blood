@@ -1,0 +1,31 @@
+namespace sham
+
+pub fn word(mut t: std.Tape) -> str { one_of(mut t, WORDS) }
+
+/// Four to twelve words with a capital and a full stop. It reads as English words, not as sense.
+pub fn sentence(mut t: std.Tape) -> str {
+    let words = [word(mut t) for _ in 0..t.uint_span(4, 12)]
+    "${capitalized(std.text.join(words, " "))}."
+}
+
+/// Three to six sentences.
+pub fn paragraph(mut t: std.Tape) -> str {
+    let sentences = [sentence(mut t) for _ in 0..t.uint_span(3, 6)]
+    std.text.join(sentences, " ")
+}
+
+/// Only for `word()` output: non-empty, ASCII-initial (`WORDS`), as slicing the first byte assumes.
+priv fn capitalized(text: str) -> str { "${text[0..1].clone().ascii_upper_str()}${text[1..text.len()]}" }
+
+// Simplest first, for test shrinking.
+
+priv const WORDS: [str; 80] = [
+    "a", "the", "and", "with", "from", "over", "under", "near", "old", "new",
+    "red", "blue", "warm", "cold", "small", "quiet", "bright", "early", "late", "open",
+    "bird", "boat", "book", "bread", "bridge", "candle", "chair", "city", "cloud", "coffee",
+    "door", "field", "fire", "forest", "garden", "glass", "harbor", "hill", "house", "island",
+    "kettle", "ladder", "lamp", "letter", "market", "mirror", "morning", "mountain", "music", "orange",
+    "paper", "pocket", "rain", "river", "road", "salt", "shadow", "ship", "silver", "snow",
+    "song", "station", "stone", "street", "summer", "table", "thread", "ticket", "train", "valley",
+    "village", "wagon", "water", "window", "winter", "carries", "finds", "follows", "keeps", "remembers",
+]

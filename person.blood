@@ -1,0 +1,102 @@
+namespace sham
+
+/// A made-up person whose username and email are built from their name.
+@derive(Eq, Show)
+pub struct Person {
+    pub first_name: str
+    pub last_name: str
+    pub username: str
+    pub email: str
+    pub phone: str
+}
+
+pub fn first_name(mut t: std.Tape) -> str { one_of(mut t, FIRST_NAMES) }
+
+pub fn last_name(mut t: std.Tape) -> str { one_of(mut t, LAST_NAMES) }
+
+/// A first and last name.
+pub fn name(mut t: std.Tape) -> str {
+    let first = first_name(mut t)
+    let last = last_name(mut t)
+    "$first $last"
+}
+
+/// A valid name of a kind that often breaks forms, databases and layouts: with an apostrophe,
+/// a hyphen, accents, another script, one letter or a great many.
+pub fn awkward_name(mut t: std.Tape) -> str { one_of(mut t, AWKWARD_NAMES) }
+
+pub fn person(mut t: std.Tape) -> Person {
+    let first = first_name(mut t)
+    let last = last_name(mut t)
+    let username = username_for(mut t, first, last)
+    Person { email: "$username@${email_domain(mut t)}", phone: phone(mut t), first_name: first, last_name: last, username }
+}
+
+/// Lower-case letters, a dot and a number, such as `elena.marsh42`. Two calls can give the same one.
+pub fn username(mut t: std.Tape) -> str {
+    let first = first_name(mut t)
+    let last = last_name(mut t)
+    username_for(mut t, first, last)
+}
+
+/// An address at a domain reserved for examples, so mail to it reaches nobody. Two calls can give
+/// the same one: for a column that must be unique, add a row number.
+pub fn email(mut t: std.Tape) -> str {
+    let user = username(mut t)
+    "$user@${email_domain(mut t)}"
+}
+
+/// A number from the block reserved for fiction in the United States, such as `(212) 555-0142`.
+pub fn phone(mut t: std.Tape) -> str {
+    let area = one_of(mut t, AREA_CODES)
+    "($area) 555-01${two_digits(t.pick(100))}"
+}
+
+priv fn username_for(mut t: std.Tape, first: str, last: str) -> str {
+    "${first.ascii_lower_str()}.${last.ascii_lower_str()}${t.uint_span(1, 999)}"
+}
+
+priv fn email_domain(mut t: std.Tape) -> str { one_of(mut t, EMAIL_DOMAINS) }
+
+priv fn two_digits(n: u64) -> str { if n < 10 { "0$n" } else { "$n" } }
+
+// Simplest first, for test shrinking.
+
+priv const FIRST_NAMES: [str; 60] = [
+    "Al", "Bo", "Ada", "Ana", "Ben", "Eve", "Ian", "Kai", "Leo", "Mia",
+    "Amir", "Cleo", "Dara", "Emma", "Finn", "Hugo", "Iris", "Jude", "Lena", "Nora",
+    "Omar", "Rosa", "Theo", "Yuki", "Aisha", "Bruno", "Chloe", "Diego", "Elena", "Farid",
+    "Grace", "Hana", "Isaac", "Jonas", "Keiko", "Lucas", "Maya", "Nadia", "Oscar", "Priya",
+    "Quinn", "Ravi", "Sofia", "Tariq", "Uma", "Victor", "Wendy", "Xavier", "Yara", "Zoe",
+    "Beatriz", "Camille", "Dmitri", "Gabriel", "Ingrid", "Katarina", "Mohammed", "Sebastian", "Valentina", "Maximiliana",
+]
+
+priv const LAST_NAMES: [str; 60] = [
+    "Li", "Ng", "Fox", "Kim", "Lee", "Roy", "Bell", "Cruz", "Diaz", "Khan",
+    "Lund", "Moss", "Park", "Reed", "Sato", "Shah", "Silva", "Stone", "Tran", "Wolf",
+    "Adams", "Bauer", "Costa", "Dubois", "Evans", "Fischer", "Garcia", "Haddad", "Ito", "Jensen",
+    "Kaur", "Lopez", "Marsh", "Novak", "Okafor", "Patel", "Quist", "Rossi", "Singh", "Tanaka",
+    "Usman", "Varga", "Walsh", "Yilmaz", "Zhang", "Abebe", "Brennan", "Castillo", "Eriksson", "Fernandez",
+    "Goldberg", "Hernandez", "Ivanova", "Kowalski", "Lindqvist", "Mbeki", "Papadopoulos", "Richardson", "Stephanopoulos", "Featherstonehaugh",
+]
+
+priv const AWKWARD_NAMES: [str; 14] = [
+    "O",
+    "Al O'Brien",
+    "Ana-Lucia Smith-Jones",
+    "Zoë Müller",
+    "Nguyễn Thị Hương",
+    "Ludwig van der Berg",
+    "Null",
+    "James True III",
+    "Björk Guðmundsdóttir",
+    "José María de la Cruz y Gómez",
+    "山田 太郎",
+    "محمد علي",
+    "Анна Иванова",
+    "Hubert Wolfeschlegelsteinhausenbergerdorff Featherstonehaugh-Cholmondeley",
+]
+
+priv const EMAIL_DOMAINS: [str; 3] = ["example.com", "example.org", "example.net"]
+
+priv const AREA_CODES: [str; 10] = ["212", "206", "303", "312", "404", "415", "512", "617", "702", "808"]
