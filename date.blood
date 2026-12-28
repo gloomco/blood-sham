@@ -6,3 +6,12 @@ pub fn date_between(mut t: std.Tape, first: std.time.Date, last: std.time.Date) 
     let days = (std.time.days_from_civil(last) - start).to_u64()
     std.time.civil_from_days(start + t.uint_span(0, days).to_i64())
 }
+
+/// A timestamp a whole number of seconds after `first`, up to `last`. `last` is included only
+/// if a step lands on it. A failing test shrinks towards `first`.
+// The gap can overflow i64 but the result cannot, so wrapping still gives the exact answer.
+@overflow(wrap)
+pub fn time_between(mut t: std.Tape, first: std.time.Timestamp, last: std.time.Timestamp) -> std.time.Timestamp requires first <= last {
+    let seconds = (last.ns - first.ns).to_u64() / 1_000_000_000
+    std.time.Timestamp { ns: first.ns + t.uint_span(0, seconds).to_i64() * 1_000_000_000 }
+}

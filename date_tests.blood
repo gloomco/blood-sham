@@ -10,3 +10,41 @@ test "dates cover the whole range and never leave it" {
     assert seen.contains("2028-02-28") && seen.contains("2028-02-29") && seen.contains("2028-03-01")
     assert date_between(mut t, first, first) == first
 }
+
+test "times cover the whole range and never leave it" {
+    let t = seeded(1)
+    let first = std.time.parse_rfc3339("2028-02-28T12:00:00Z")?
+    let last = std.time.parse_rfc3339("2028-02-28T12:00:04Z")?
+    let seen: Set<str> = Set.new()
+    for _ in 0..200u64 {
+        let value = time_between(mut t, first, last)
+        assert value >= first && value <= last
+        let _ = seen.insert(std.time.format_rfc3339(value))
+    }
+    assert seen.len() == 5
+    assert seen.contains("2028-02-28T12:00:00Z") && seen.contains("2028-02-28T12:00:04Z")
+    assert time_between(mut t, first, first) == first
+}
+
+test "times keep the first time's fraction" {
+    let t = seeded(1)
+    let first = std.time.parse_rfc3339("2028-02-28T12:00:00.5Z")?
+    let last = std.time.parse_rfc3339("2028-02-28T12:00:10.4Z")?
+    for _ in 0..200u64 {
+        let value = time_between(mut t, first, last)
+        assert value >= first && value <= last
+        assert std.time.format_rfc3339(value).ends_with(".5Z")
+    }
+}
+
+test "times span the widest range without overflowing" {
+    let t = seeded(1)
+    let first = std.time.Timestamp { ns: std.i64.MIN }
+    let last = std.time.Timestamp { ns: std.i64.MAX }
+    for _ in 0..200u64 {
+        let value = time_between(mut t, first, last)
+        assert value >= first && value <= last
+    }
+    let z = std.tape.zeros()
+    assert time_between(mut z, first, last) == first
+}
