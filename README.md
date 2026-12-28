@@ -26,15 +26,16 @@ Leave out `--test` to use it outside tests.
 |---|---|
 | People | `person`, `numbered_person`, `name`, `first_name`, `last_name`, `username`, `email`, `phone` |
 | Places | `address` |
-| Companies | `company`, `job_title` |
+| Companies | `company`, `company_name`, `job_title` |
 | Products | `product` |
 | Dates | `date_between` |
 | Text | `word`, `title`, `sentence`, `paragraph` |
 | Your own lists | `one_of`, `one_of_weighted` |
 | Names that break things | `awkward_name`, such as `Al O'Brien` or `山田 太郎` |
 
-The parts of a record agree: a person's email comes from their name, and a ZIP code belongs to its
-city. Emails use domains reserved for examples, and phone numbers use a block reserved for fiction.
+The parts of a record agree: a person's email comes from their name, a company's website and email
+come from its name, and a ZIP code belongs to its city. Emails and websites use domains reserved for
+examples, and phone numbers use a block reserved for fiction.
 
 For a price, draw whole cents with `t.uint_span(499, 9999)`.
 

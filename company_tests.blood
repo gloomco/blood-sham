@@ -1,0 +1,23 @@
+namespace sham
+
+test "a company's website and email come from its name" {
+    let z = std.tape.zeros()
+    let simplest = company(mut z)
+    assert simplest.name == "A Co"
+    assert simplest.website == "https://a-co.example"
+    assert simplest.email == "hello@a-co.example"
+    let r = std.Tape.replaying([1, 0, 1])
+    let partners = company(mut r)
+    assert partners.name == "Li & Ng"
+    assert partners.website == "https://li-ng.example"
+}
+
+test "company websites contain only characters a domain allows" {
+    let t = seeded(42)
+    for _ in 0..5000u64 {
+        let website = company(mut t).website
+        for b in std.bytes.of_str(website["https://".len()..website.len()]) {
+            assert (b >= 'a' && b <= 'z') || b == '-' || b == '.'
+        }
+    }
+}

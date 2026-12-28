@@ -1,7 +1,15 @@
 namespace sham
 
+/// A made-up company whose website and email are built from its name.
+@derive(Eq, Show)
+pub struct Company {
+    pub name: str
+    pub website: str
+    pub email: str
+}
+
 /// A company name, such as `Marsh & Okafor` or `Harbor Labs`.
-pub fn company(mut t: std.Tape) -> str {
+pub fn company_name(mut t: std.Tape) -> str {
     if t.bool() {
         let first = last_name(mut t)
         let second = last_name(mut t)
@@ -10,6 +18,14 @@ pub fn company(mut t: std.Tape) -> str {
     let picked_word = word(mut t)
     let company_kind = one_of(mut t, COMPANY_KINDS)
     "${capitalized(picked_word)} $company_kind"
+}
+
+/// The website and email use `.example`, which is reserved, so they reach nobody. Two calls can give
+/// the same company.
+pub fn company(mut t: std.Tape) -> Company {
+    let name = company_name(mut t)
+    let slug = name.ascii_lower_str().replace(" & ", "-").replace(" ", "-")
+    Company { name, website: "https://$slug.example", email: "hello@$slug.example" }
 }
 
 /// A level and a role, such as `Senior Designer`.
