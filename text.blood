@@ -14,7 +14,7 @@ pub fn paragraph(mut t: std.Tape) -> str {
     std.text.join(sentences, " ")
 }
 
-/// Only for `word()` output: non-empty, ASCII-initial (`WORDS`), as slicing the first byte assumes.
+/// `text` must start with an ASCII letter, as every entry in `WORDS` does.
 priv fn capitalized(text: str) -> str { "${text[0..1].clone().ascii_upper_str()}${text[1..text.len()]}" }
 
 // Simplest first, for test shrinking.
