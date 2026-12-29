@@ -25,7 +25,7 @@ pub fn address(mut t: std.Tape) -> Address {
 
 // Simplest first, for test shrinking.
 
-priv const STREETS: [str; 68] = [
+priv const STREETS: Vec<str> = [
     "Oak", "Elm", "Ash", "Bay", "Fir", "Ivy", "Main", "Park", "Lake", "Hill",
     "Mill", "Pine", "Bell", "Dale", "Fern", "Glen", "King", "Vine", "Wood", "Cedar",
     "Maple", "River", "Birch", "Beach", "Canal", "Creek", "Grove", "Grant", "Green", "Holly",
@@ -35,13 +35,13 @@ priv const STREETS: [str; 68] = [
     "Franklin", "Highland", "Magnolia", "Mulberry", "Sycamore", "Jefferson", "Washington", "Martin Luther King Jr",
 ]
 
-priv const STREET_KINDS: [str; 10] = [
+priv const STREET_KINDS: Vec<str> = [
     "St", "Rd", "Ave", "Way", "Lane", "Drive", "Court", "Place", "Circle", "Boulevard",
 ]
 
-priv const UNIT_KINDS: [str; 3] = ["Apt", "Unit", "Suite"]
+priv const UNIT_KINDS: Vec<str> = ["Apt", "Unit", "Suite"]
 
-priv const PLACES: [(str, str, str); 100] = [
+priv const PLACES: Vec<(str, str, str)> = [
     ("Reno", "NV", "89501"),
     ("Mesa", "AZ", "85201"),
     ("Waco", "TX", "76701"),

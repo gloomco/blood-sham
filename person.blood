@@ -77,7 +77,7 @@ priv fn two_digits(n: u64) -> str { if n < 10 { "0$n" } else { "$n" } }
 
 // First and last names use plain letters only, so emails stay valid and `numbered_person` never
 // repeats a username.
-priv const FIRST_NAMES: [str; 200] = [
+priv const FIRST_NAMES: Vec<str> = [
     "Al", "Bo", "Ada", "Ana", "Ben", "Eve", "Ian", "Kai", "Leo", "Mia",
     "Uma", "Zoe", "Bea", "Eli", "Gus", "Ivy", "Jin", "Ken", "Liv", "Max",
     "Ned", "Sam", "Amy", "Ann", "Art", "Dan", "Dev", "Gil", "Ida", "Joy",
@@ -100,7 +100,7 @@ priv const FIRST_NAMES: [str; 200] = [
     "Theresa", "Vincent", "Katarina", "Mohammed", "Leonardo", "Sebastian", "Valentina", "Alexandra", "Genevieve", "Maximiliana",
 ]
 
-priv const LAST_NAMES: [str; 200] = [
+priv const LAST_NAMES: Vec<str> = [
     "Li", "Ng", "Fox", "Kim", "Lee", "Roy", "Ito", "Ali", "Cho", "Das",
     "Mak", "Rao", "Han", "Lam", "Lim", "Paz", "Sim", "Tan", "Ahn", "Cox",
     "Bell", "Cruz", "Diaz", "Khan", "Lund", "Moss", "Park", "Reed", "Sato", "Shah",
@@ -123,7 +123,7 @@ priv const LAST_NAMES: [str; 200] = [
     "Lindqvist", "Takahashi", "Gutierrez", "Johansson", "Schneider", "Richardson", "Villanueva", "Papadopoulos", "Stephanopoulos", "Featherstonehaugh",
 ]
 
-priv const AWKWARD_NAMES: [str; 14] = [
+priv const AWKWARD_NAMES: Vec<str> = [
     "O",
     "Al O'Brien",
     "Ana-Lucia Smith-Jones",
@@ -140,9 +140,9 @@ priv const AWKWARD_NAMES: [str; 14] = [
     "Hubert Wolfeschlegelsteinhausenbergerdorff Featherstonehaugh-Cholmondeley",
 ]
 
-priv const EXAMPLE_DOMAINS: [str; 3] = ["example.com", "example.org", "example.net"]
+priv const EXAMPLE_DOMAINS: Vec<str> = ["example.com", "example.org", "example.net"]
 
-priv const AREA_CODES: [str; 30] = [
+priv const AREA_CODES: Vec<str> = [
     "212", "205", "206", "213", "214", "215", "216", "303", "312", "313",
     "314", "317", "402", "404", "405", "407", "412", "414", "415", "503",
     "504", "505", "512", "602", "608", "615", "617", "702", "716", "808",

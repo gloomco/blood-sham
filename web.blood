@@ -22,4 +22,4 @@ pub fn uuid(mut t: std.Tape) -> std.Uuid {
 
 // Simplest first, for test shrinking.
 
-priv const IPV4_NETWORKS: [(u8, u8, u8); 3] = [(192, 0, 2), (198, 51, 100), (203, 0, 113)]
+priv const IPV4_NETWORKS: Vec<(u8, u8, u8)> = [(192, 0, 2), (198, 51, 100), (203, 0, 113)]

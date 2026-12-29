@@ -10,14 +10,14 @@ pub fn product(mut t: std.Tape) -> str {
 
 // Simplest first, for test shrinking.
 
-priv const PRODUCT_SIZES: [str; 7] = ["Big", "Mini", "Tiny", "Small", "Large", "Medium", "Compact"]
+priv const PRODUCT_SIZES: Vec<str> = ["Big", "Mini", "Tiny", "Small", "Large", "Medium", "Compact"]
 
-priv const PRODUCT_MATERIALS: [str; 20] = [
+priv const PRODUCT_MATERIALS: Vec<str> = [
     "Oak", "Pine", "Iron", "Teak", "Brass", "Glass", "Maple", "Steel", "Beech", "Birch",
     "Cedar", "Bamboo", "Copper", "Marble", "Walnut", "Bronze", "Cherry", "Acrylic", "Aluminum", "Mahogany",
 ]
 
-priv const PRODUCT_ITEMS: [str; 40] = [
+priv const PRODUCT_ITEMS: Vec<str> = [
     "Box", "Bowl", "Lamp", "Tray", "Vase", "Desk", "Hook", "Rack", "Sign", "Bench",
     "Chair", "Clock", "Shelf", "Stool", "Table", "Caddy", "Crate", "Easel", "Stand", "Mirror",
     "Trivet", "Planter", "Bookend", "Coaster", "Cabinet", "Dresser", "Lantern", "Bookcase", "Doorstop", "Coat Rack",

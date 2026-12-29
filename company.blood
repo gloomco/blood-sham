@@ -37,16 +37,16 @@ pub fn job_title(mut t: std.Tape) -> str {
 
 // Simplest first, for test shrinking.
 
-priv const COMPANY_KINDS: [str; 18] = [
+priv const COMPANY_KINDS: Vec<str> = [
     "Co", "Labs", "Works", "Group", "Farms", "Foods", "Media", "Tools", "Studio", "Supply",
     "Design", "Systems", "Trading", "Partners", "Holdings", "Services", "Logistics", "Industries",
 ]
 
-priv const JOB_LEVELS: [str; 7] = [
+priv const JOB_LEVELS: Vec<str> = [
     "Lead", "Junior", "Senior", "Trainee", "Assistant", "Associate", "Principal",
 ]
 
-priv const JOB_ROLES: [str; 50] = [
+priv const JOB_ROLES: Vec<str> = [
     "Chef", "Cook", "Buyer", "Nurse", "Baker", "Clerk", "Tutor", "Editor", "Driver", "Welder",
     "Writer", "Analyst", "Planner", "Trainer", "Auditor", "Cashier", "Florist", "Plumber", "Designer", "Engineer",
     "Animator", "Gardener", "Mechanic", "Architect", "Developer", "Recruiter", "Carpenter", "Economist", "Geologist", "Inspector",

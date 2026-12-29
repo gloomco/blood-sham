@@ -33,12 +33,12 @@ priv fn capitalized(text: str) -> str { "${text[0..1].clone().ascii_upper_str()}
 
 // Simplest first in each list, for test shrinking; `word` takes the lists in this order.
 
-priv const TEXT_SMALL_WORDS: [str; 16] = [
+priv const TEXT_SMALL_WORDS: Vec<str> = [
     "a", "by", "the", "and", "with", "from", "over", "near", "into", "under",
     "beside", "behind", "across", "around", "toward", "between",
 ]
 
-priv const TEXT_ADJECTIVES: [str; 93] = [
+priv const TEXT_ADJECTIVES: Vec<str> = [
     "old", "new", "red", "dry", "low", "blue", "warm", "cold", "late", "open",
     "soft", "dark", "tall", "long", "deep", "wide", "calm", "high", "pale", "gray",
     "pink", "rich", "neat", "kind", "bold", "cool", "mild", "fine", "lone", "vast",
@@ -51,7 +51,7 @@ priv const TEXT_ADJECTIVES: [str; 93] = [
     "curious", "winding", "polished",
 ]
 
-priv const TEXT_NOUNS: [str; 247] = [
+priv const TEXT_NOUNS: Vec<str> = [
     "cup", "elm", "fox", "inn", "ivy", "jar", "key", "map", "oak", "owl",
     "pen", "pie", "sea", "sky", "sun", "arch", "barn", "bean", "bell", "bird",
     "boat", "book", "bowl", "cafe", "cake", "cave", "city", "clay", "coat", "coin",
@@ -79,7 +79,7 @@ priv const TEXT_NOUNS: [str; 247] = [
     "station", "theater", "village", "fountain", "mountain", "notebook", "lighthouse",
 ]
 
-priv const TEXT_VERBS: [str; 52] = [
+priv const TEXT_VERBS: Vec<str> = [
     "sees", "finds", "keeps", "calls", "draws", "drops", "holds", "hides", "lifts", "meets",
     "opens", "turns", "bakes", "gives", "hears", "joins", "loves", "makes", "marks", "mends",
     "moves", "pours", "pulls", "reads", "sends", "shows", "sorts", "takes", "wraps", "brings",
