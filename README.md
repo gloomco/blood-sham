@@ -6,8 +6,8 @@ Realistic fake data for tests, demos and sample databases, written in [Blood](ht
 let t = sham.seeded(42)
 
 let p = sham.person(mut t)
-p.first_name    // "Emma"
-p.email         // "emma.lopez262@example.com"
+p.first_name    // "Eli"
+p.email         // "eli.usman262@example.com"
 ```
 
 Blood is pre-alpha and changes between releases. This version is tested with Blood 0.0.25.
@@ -48,7 +48,7 @@ Where usernames or emails must be unique, give each person a different row numbe
 let t = sham.seeded(42)
 for row in 1..101u64 {
     let p = sham.numbered_person(mut t, row)
-    insert(p.username, p.email)    // row 1: "emma.lopez1", "emma.lopez1@example.com"
+    insert(p.username, p.email)    // row 1: "eli.usman1", "eli.usman1@example.com"
 }
 ```
 

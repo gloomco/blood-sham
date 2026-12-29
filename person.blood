@@ -75,23 +75,52 @@ priv fn two_digits(n: u64) -> str { if n < 10 { "0$n" } else { "$n" } }
 
 // Simplest first, for test shrinking.
 
-priv const FIRST_NAMES: [str; 60] = [
+// First and last names use plain letters only, so emails stay valid and `numbered_person` never
+// repeats a username.
+priv const FIRST_NAMES: [str; 200] = [
     "Al", "Bo", "Ada", "Ana", "Ben", "Eve", "Ian", "Kai", "Leo", "Mia",
-    "Amir", "Cleo", "Dara", "Emma", "Finn", "Hugo", "Iris", "Jude", "Lena", "Nora",
-    "Omar", "Rosa", "Theo", "Yuki", "Aisha", "Bruno", "Chloe", "Diego", "Elena", "Farid",
-    "Grace", "Hana", "Isaac", "Jonas", "Keiko", "Lucas", "Maya", "Nadia", "Oscar", "Priya",
-    "Quinn", "Ravi", "Sofia", "Tariq", "Uma", "Victor", "Wendy", "Xavier", "Yara", "Zoe",
-    "Beatriz", "Camille", "Dmitri", "Gabriel", "Ingrid", "Katarina", "Mohammed", "Sebastian", "Valentina", "Maximiliana",
+    "Uma", "Zoe", "Bea", "Eli", "Gus", "Ivy", "Jin", "Ken", "Liv", "Max",
+    "Ned", "Sam", "Amy", "Ann", "Art", "Dan", "Dev", "Gil", "Ida", "Joy",
+    "Kit", "Lou", "Nia", "Pia", "Ron", "Sue", "Val", "Amir", "Cleo", "Dara",
+    "Emma", "Finn", "Hugo", "Iris", "Jude", "Lena", "Nora", "Omar", "Rosa", "Theo",
+    "Yuki", "Hana", "Maya", "Ravi", "Yara", "Abel", "Anya", "Carl", "Dina", "Erik",
+    "Faye", "Gina", "Igor", "Jane", "Lola", "Mina", "Nico", "Owen", "Paul", "Rina",
+    "Tess", "Vera", "Zara", "Kofi", "Adam", "Amos", "Axel", "Beth", "Dale", "Drew",
+    "Emil", "Ezra", "Hope", "Inez", "Jack", "Joel", "John", "June", "Kara", "Liam",
+    "Lily", "Luis", "Luke", "Mark", "Nina", "Noah", "Otto", "Raul", "Rita", "Ruth",
+    "Sara", "Sean", "Seth", "Toby", "Aisha", "Bruno", "Chloe", "Diego", "Elena", "Farid",
+    "Grace", "Isaac", "Jonas", "Keiko", "Lucas", "Nadia", "Oscar", "Priya", "Quinn", "Sofia",
+    "Tariq", "Wendy", "Samir", "Andre", "Bella", "Helen", "Imani", "Leila", "Marta", "Thabo",
+    "Yusuf", "Amara", "Anton", "Daisy", "David", "Emily", "Ethan", "Felix", "Frank", "Greta",
+    "Henry", "Irene", "Jamal", "Julia", "Kamal", "Laura", "Linda", "Megan", "Miles", "Olive",
+    "Peter", "Rahul", "Robin", "Rohan", "Simon", "Tyler", "Wanda", "Dalia", "Victor", "Xavier",
+    "Dmitri", "Ingrid", "Khalid", "Carlos", "Fatima", "Stella", "Yasmin", "Zainab", "Anjali", "Arthur",
+    "Bashir", "Esther", "George", "Hassan", "Magnus", "Ramona", "Samuel", "Tamara", "Beatriz", "Camille",
+    "Gabriel", "Desmond", "Eduardo", "Francis", "Jasmine", "Joaquin", "Lorenzo", "Nikolai", "Ophelia", "Rebecca",
+    "Theresa", "Vincent", "Katarina", "Mohammed", "Leonardo", "Sebastian", "Valentina", "Alexandra", "Genevieve", "Maximiliana",
 ]
 
-// No entry may end in a digit, or `numbered_person` could repeat a username.
-priv const LAST_NAMES: [str; 60] = [
-    "Li", "Ng", "Fox", "Kim", "Lee", "Roy", "Bell", "Cruz", "Diaz", "Khan",
-    "Lund", "Moss", "Park", "Reed", "Sato", "Shah", "Silva", "Stone", "Tran", "Wolf",
-    "Adams", "Bauer", "Costa", "Dubois", "Evans", "Fischer", "Garcia", "Haddad", "Ito", "Jensen",
-    "Kaur", "Lopez", "Marsh", "Novak", "Okafor", "Patel", "Quist", "Rossi", "Singh", "Tanaka",
-    "Usman", "Varga", "Walsh", "Yilmaz", "Zhang", "Abebe", "Brennan", "Castillo", "Eriksson", "Fernandez",
-    "Goldberg", "Hernandez", "Ivanova", "Kowalski", "Lindqvist", "Mbeki", "Papadopoulos", "Richardson", "Stephanopoulos", "Featherstonehaugh",
+priv const LAST_NAMES: [str; 200] = [
+    "Li", "Ng", "Fox", "Kim", "Lee", "Roy", "Ito", "Ali", "Cho", "Das",
+    "Mak", "Rao", "Han", "Lam", "Lim", "Paz", "Sim", "Tan", "Ahn", "Cox",
+    "Bell", "Cruz", "Diaz", "Khan", "Lund", "Moss", "Park", "Reed", "Sato", "Shah",
+    "Tran", "Wolf", "Kaur", "Cole", "Dunn", "Ford", "Gray", "Hale", "Jung", "King",
+    "Lowe", "Nair", "Pham", "Ruiz", "Sosa", "Vega", "Wong", "Chen", "Amin", "Baez",
+    "Berg", "Boyd", "Choi", "Cook", "Egan", "Endo", "Gill", "Hong", "Hunt", "Jain",
+    "Kane", "Kuhn", "Lang", "Long", "Luna", "Mann", "Nash", "Page", "Pena", "Rios",
+    "Rowe", "Shaw", "Todd", "Wade", "Ward", "Wood", "Yang", "Zhou", "Silva", "Stone",
+    "Adams", "Bauer", "Costa", "Evans", "Lopez", "Marsh", "Novak", "Patel", "Quist", "Rossi",
+    "Singh", "Usman", "Varga", "Walsh", "Zhang", "Abebe", "Mbeki", "Ortiz", "Toure", "Young",
+    "Brown", "Davis", "Gupta", "Iqbal", "Olsen", "Joshi", "Klein", "Nunez", "Okoye", "Vogel",
+    "Allen", "Demir", "Doyle", "Gomez", "Hamdi", "Malik", "Nowak", "Reyes", "Dubois", "Garcia",
+    "Haddad", "Jensen", "Okafor", "Tanaka", "Yilmaz", "Ekberg", "Flores", "Hansen", "Keller", "Larsen",
+    "Mensah", "Nguyen", "Suzuki", "Asante", "Becker", "Carter", "Foster", "Hughes", "Kapoor", "Karimi",
+    "Kozlov", "Martin", "Moreau", "Murphy", "Mwangi", "Petrov", "Romero", "Sharma", "Torres", "Turner",
+    "Volkov", "Wagner", "Fischer", "Brennan", "Ivanova", "Pereira", "Ramirez", "Schmidt", "Adeyemi", "Aguilar",
+    "Boateng", "Coleman", "Delgado", "Ferrari", "Hussain", "Lambert", "Mahmoud", "Mendoza", "Okonkwo", "Popescu",
+    "Qureshi", "Castillo", "Eriksson", "Goldberg", "Kowalski", "Andersen", "Banerjee", "Barbieri", "Campbell", "Connolly",
+    "Hoffmann", "Mitchell", "Nakamura", "Robinson", "Suleiman", "Watanabe", "Williams", "Yamamoto", "Fernandez", "Hernandez",
+    "Lindqvist", "Takahashi", "Gutierrez", "Johansson", "Schneider", "Richardson", "Villanueva", "Papadopoulos", "Stephanopoulos", "Featherstonehaugh",
 ]
 
 priv const AWKWARD_NAMES: [str; 14] = [
@@ -113,4 +142,8 @@ priv const AWKWARD_NAMES: [str; 14] = [
 
 priv const EXAMPLE_DOMAINS: [str; 3] = ["example.com", "example.org", "example.net"]
 
-priv const AREA_CODES: [str; 10] = ["212", "206", "303", "312", "404", "415", "512", "617", "702", "808"]
+priv const AREA_CODES: [str; 30] = [
+    "212", "205", "206", "213", "214", "215", "216", "303", "312", "313",
+    "314", "317", "402", "404", "405", "407", "412", "414", "415", "503",
+    "504", "505", "512", "602", "608", "615", "617", "702", "716", "808",
+]

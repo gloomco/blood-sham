@@ -33,3 +33,11 @@ test "phone numbers stay in the block reserved for fiction" (seed: u64, mut t: s
     assert number.len() == 14
     assert number[5..12] == " 555-01"
 }
+
+test "first and last names use only plain letters" {
+    for names in [FIRST_NAMES[0..FIRST_NAMES.len()], LAST_NAMES[0..LAST_NAMES.len()]] {
+        for name in names {
+            for b in std.bytes.of_str(name) { assert (b >= 'A' && b <= 'Z') || (b >= 'a' && b <= 'z') }
+        }
+    }
+}

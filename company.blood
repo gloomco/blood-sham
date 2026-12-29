@@ -15,7 +15,7 @@ pub fn company_name(mut t: std.Tape) -> str {
         let second = last_name(mut t)
         return "$first & $second"
     }
-    let picked_word = word(mut t)
+    let picked_word = if t.bool() { one_of(mut t, TEXT_NOUNS) } else { one_of(mut t, TEXT_ADJECTIVES) }
     let company_kind = one_of(mut t, COMPANY_KINDS)
     "${capitalized(picked_word)} $company_kind"
 }
@@ -37,11 +37,19 @@ pub fn job_title(mut t: std.Tape) -> str {
 
 // Simplest first, for test shrinking.
 
-priv const COMPANY_KINDS: [str; 8] = ["Co", "Labs", "Works", "Group", "Studio", "Supply", "Partners", "Industries"]
+priv const COMPANY_KINDS: [str; 18] = [
+    "Co", "Labs", "Works", "Group", "Farms", "Foods", "Media", "Tools", "Studio", "Supply",
+    "Design", "Systems", "Trading", "Partners", "Holdings", "Services", "Logistics", "Industries",
+]
 
-priv const JOB_LEVELS: [str; 5] = ["Lead", "Junior", "Senior", "Assistant", "Associate"]
+priv const JOB_LEVELS: [str; 7] = [
+    "Lead", "Junior", "Senior", "Trainee", "Assistant", "Associate", "Principal",
+]
 
-priv const JOB_ROLES: [str; 20] = [
-    "Chef", "Buyer", "Nurse", "Editor", "Analyst", "Planner", "Trainer", "Designer", "Engineer", "Architect",
-    "Developer", "Recruiter", "Accountant", "Consultant", "Researcher", "Technician", "Coordinator", "Electrician", "Photographer", "Administrator",
+priv const JOB_ROLES: [str; 50] = [
+    "Chef", "Cook", "Buyer", "Nurse", "Baker", "Clerk", "Tutor", "Editor", "Driver", "Welder",
+    "Writer", "Analyst", "Planner", "Trainer", "Auditor", "Cashier", "Florist", "Plumber", "Designer", "Engineer",
+    "Animator", "Gardener", "Mechanic", "Architect", "Developer", "Recruiter", "Carpenter", "Economist", "Geologist", "Inspector",
+    "Librarian", "Machinist", "Paralegal", "Scientist", "Therapist", "Accountant", "Consultant", "Researcher", "Technician", "Bookkeeper",
+    "Copywriter", "Dispatcher", "Pharmacist", "Programmer", "Translator", "Coordinator", "Electrician", "Illustrator", "Photographer", "Administrator",
 ]

@@ -3,9 +3,9 @@ namespace sham
 test "a company's website and email come from its name" {
     let z = std.tape.zeros()
     let simplest = company(mut z)
-    assert simplest.name == "A Co"
-    assert simplest.website == "https://a-co.example"
-    assert simplest.email == "hello@a-co.example"
+    assert simplest.name == "Old Co"
+    assert simplest.website == "https://old-co.example"
+    assert simplest.email == "hello@old-co.example"
     let r = std.Tape.replaying([1, 0, 1])
     let partners = company(mut r)
     assert partners.name == "Li & Ng"

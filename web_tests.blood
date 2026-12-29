@@ -2,7 +2,7 @@ namespace sham
 
 test "the simplest URL is a title on a reserved domain" {
     let t = std.tape.zeros()
-    assert url(mut t) == "https://example.com/old-bird"
+    assert url(mut t) == "https://example.com/old-cup"
 }
 
 test "IP addresses stay in the ranges reserved for documentation" {

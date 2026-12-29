@@ -33,20 +33,57 @@ priv fn capitalized(text: str) -> str { "${text[0..1].clone().ascii_upper_str()}
 
 // Simplest first in each list, for test shrinking; `word` takes the lists in this order.
 
-priv const TEXT_SMALL_WORDS: [str; 8] = ["a", "the", "and", "with", "from", "over", "under", "near"]
-
-priv const TEXT_ADJECTIVES: [str; 12] = [
-    "old", "new", "red", "blue", "warm", "cold", "small", "quiet", "bright", "early",
-    "late", "open",
+priv const TEXT_SMALL_WORDS: [str; 16] = [
+    "a", "by", "the", "and", "with", "from", "over", "near", "into", "under",
+    "beside", "behind", "across", "around", "toward", "between",
 ]
 
-priv const TEXT_NOUNS: [str; 55] = [
-    "bird", "boat", "book", "bread", "bridge", "candle", "chair", "city", "cloud", "coffee",
-    "door", "field", "fire", "forest", "garden", "glass", "harbor", "hill", "house", "island",
-    "kettle", "ladder", "lamp", "letter", "market", "mirror", "morning", "mountain", "music", "orange",
-    "paper", "pocket", "rain", "river", "road", "salt", "shadow", "ship", "silver", "snow",
-    "song", "station", "stone", "street", "summer", "table", "thread", "ticket", "train", "valley",
-    "village", "wagon", "water", "window", "winter",
+priv const TEXT_ADJECTIVES: [str; 93] = [
+    "old", "new", "red", "dry", "low", "blue", "warm", "cold", "late", "open",
+    "soft", "dark", "tall", "long", "deep", "wide", "calm", "high", "pale", "gray",
+    "pink", "rich", "neat", "kind", "bold", "cool", "mild", "fine", "lone", "vast",
+    "tidy", "hazy", "wild", "small", "quiet", "early", "fresh", "green", "white", "sunny",
+    "empty", "heavy", "plain", "rapid", "round", "quick", "sharp", "brave", "brown", "clean",
+    "clear", "crisp", "faint", "grand", "great", "happy", "light", "proud", "solid", "spare",
+    "sweet", "swift", "young", "foggy", "misty", "rusty", "shady", "snowy", "windy", "faded",
+    "bright", "golden", "gentle", "hidden", "little", "narrow", "simple", "steady", "hollow", "lively",
+    "modern", "wooden", "silent", "smooth", "sturdy", "frosty", "humble", "distant", "ancient", "careful",
+    "curious", "winding", "polished",
 ]
 
-priv const TEXT_VERBS: [str; 5] = ["carries", "finds", "follows", "keeps", "remembers"]
+priv const TEXT_NOUNS: [str; 247] = [
+    "cup", "elm", "fox", "inn", "ivy", "jar", "key", "map", "oak", "owl",
+    "pen", "pie", "sea", "sky", "sun", "arch", "barn", "bean", "bell", "bird",
+    "boat", "book", "bowl", "cafe", "cake", "cave", "city", "clay", "coat", "coin",
+    "cove", "deer", "dock", "door", "drum", "dune", "farm", "fern", "fire", "flag",
+    "gate", "goat", "hall", "hawk", "hill", "iron", "kite", "knot", "lake", "lamp",
+    "lane", "lawn", "leaf", "lily", "lock", "loom", "mill", "mint", "moon", "moss",
+    "nest", "note", "park", "path", "pear", "pier", "pine", "pond", "pool", "raft",
+    "rain", "reef", "road", "roof", "room", "rope", "rose", "sail", "salt", "sand",
+    "seed", "shed", "ship", "snow", "song", "soup", "star", "tent", "tide", "tile",
+    "tree", "vase", "wave", "wind", "wing", "wood", "yard", "yarn", "acorn", "apple",
+    "beach", "bench", "berry", "bread", "brick", "brook", "broom", "cabin", "cedar", "chair",
+    "cliff", "clock", "cloud", "coast", "crane", "creek", "daisy", "eagle", "easel", "fence",
+    "ferry", "field", "glass", "grove", "honey", "horse", "house", "lemon", "linen", "maple",
+    "music", "ocean", "olive", "otter", "paper", "peach", "pearl", "piano", "plaza", "porch",
+    "quill", "quilt", "river", "robin", "shelf", "shell", "shore", "spoon", "steam", "stone",
+    "storm", "stove", "table", "tower", "trail", "train", "trunk", "wagon", "water", "wheat",
+    "wheel", "anchor", "autumn", "bakery", "barrel", "basket", "beacon", "bottle", "branch", "bridge",
+    "button", "camera", "candle", "canyon", "castle", "cellar", "coffee", "copper", "corner", "cotton",
+    "desert", "engine", "falcon", "flower", "forest", "garden", "guitar", "hammer", "harbor", "island",
+    "kettle", "ladder", "lagoon", "letter", "marble", "market", "meadow", "mirror", "museum", "needle",
+    "orange", "pebble", "pencil", "pepper", "planet", "pocket", "rabbit", "ribbon", "saddle", "shadow",
+    "silver", "spring", "street", "summer", "teapot", "thread", "ticket", "timber", "tunnel", "valley",
+    "violin", "walnut", "willow", "window", "winter", "blanket", "compass", "cottage", "feather", "gallery",
+    "glacier", "hallway", "journal", "kitchen", "lantern", "library", "morning", "orchard", "picture", "sparrow",
+    "station", "theater", "village", "fountain", "mountain", "notebook", "lighthouse",
+]
+
+priv const TEXT_VERBS: [str; 52] = [
+    "sees", "finds", "keeps", "calls", "draws", "drops", "holds", "hides", "lifts", "meets",
+    "opens", "turns", "bakes", "gives", "hears", "joins", "loves", "makes", "marks", "mends",
+    "moves", "pours", "pulls", "reads", "sends", "shows", "sorts", "takes", "wraps", "brings",
+    "builds", "covers", "leaves", "paints", "passes", "cleans", "closes", "greets", "plants", "shares",
+    "washes", "writes", "carries", "follows", "catches", "changes", "crosses", "gathers", "reaches", "borrows",
+    "watches", "remembers",
+]
