@@ -1,0 +1,24 @@
+namespace sham
+
+test "the simplest URL is a title on a reserved domain" {
+    let t = std.tape.zeros()
+    assert url(mut t) == "https://example.com/old-bird"
+}
+
+test "IP addresses stay in the ranges reserved for documentation" {
+    let t = seeded(42)
+    for _ in 0..1000u64 {
+        let ip = ipv4(mut t)
+        let text = ip.text()
+        assert text.starts_with("192.0.2.") || text.starts_with("198.51.100.") || text.starts_with("203.0.113.")
+        let last = ip.octets()[3]
+        assert last >= 1 && last <= 254
+    }
+}
+
+test "the lowest and highest UUIDs are valid version 4" {
+    let low = std.tape.zeros()
+    assert uuid(mut low).text() == "00000000-0000-4000-8000-000000000000"
+    let high = std.Tape.replaying([std.u64.MAX, std.u64.MAX])
+    assert uuid(mut high).text() == "ffffffff-ffff-4fff-bfff-ffffffffffff"
+}

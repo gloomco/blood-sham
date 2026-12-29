@@ -51,7 +51,7 @@ pub fn username(mut t: std.Tape) -> str {
 /// the same one: for a column that must be unique, use `numbered_person`.
 pub fn email(mut t: std.Tape) -> str {
     let user = username(mut t)
-    "$user@${email_domain(mut t)}"
+    "$user@${example_domain(mut t)}"
 }
 
 /// A number from the block reserved for fiction in the United States, such as `(212) 555-0142`.
@@ -62,14 +62,14 @@ pub fn phone(mut t: std.Tape) -> str {
 
 priv fn person_for(mut t: std.Tape, move first: str, move last: str, number: u64) -> Person {
     let username = username_for(first, last, number)
-    Person { email: "$username@${email_domain(mut t)}", phone: phone(mut t), first_name: first, last_name: last, username }
+    Person { email: "$username@${example_domain(mut t)}", phone: phone(mut t), first_name: first, last_name: last, username }
 }
 
 priv fn username_for(first: str, last: str, number: u64) -> str {
     "${first.ascii_lower_str()}.${last.ascii_lower_str()}$number"
 }
 
-priv fn email_domain(mut t: std.Tape) -> str { one_of(mut t, EMAIL_DOMAINS) }
+priv fn example_domain(mut t: std.Tape) -> str { one_of(mut t, EXAMPLE_DOMAINS) }
 
 priv fn two_digits(n: u64) -> str { if n < 10 { "0$n" } else { "$n" } }
 
@@ -111,6 +111,6 @@ priv const AWKWARD_NAMES: [str; 14] = [
     "Hubert Wolfeschlegelsteinhausenbergerdorff Featherstonehaugh-Cholmondeley",
 ]
 
-priv const EMAIL_DOMAINS: [str; 3] = ["example.com", "example.org", "example.net"]
+priv const EXAMPLE_DOMAINS: [str; 3] = ["example.com", "example.org", "example.net"]
 
 priv const AREA_CODES: [str; 10] = ["212", "206", "303", "312", "404", "415", "512", "617", "702", "808"]

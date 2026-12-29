@@ -1,0 +1,25 @@
+namespace sham
+
+/// A page on a domain reserved for examples, such as `https://example.com/quiet-harbor`.
+pub fn url(mut t: std.Tape) -> str {
+    let domain = example_domain(mut t)
+    let slug = title(mut t).ascii_lower_str().replace(" ", "-")
+    "https://$domain/$slug"
+}
+
+/// An address from the ranges reserved for documentation, so it never belongs to a real machine.
+/// There are only 762, so expect repeats.
+pub fn ipv4(mut t: std.Tape) -> std.sys.Ipv4Addr {
+    let (a, b, c) = one_of(mut t, IPV4_NETWORKS)
+    std.sys.Ipv4Addr.from_octets([a, b, c, t.uint_span(1, 254).to_u8()])
+}
+
+/// A version 4 UUID. Anyone with the seed can work it out, so never use it as a secret.
+pub fn uuid(mut t: std.Tape) -> std.Uuid {
+    let hi = (t.pick_any() & 0xffffffffffff0fff) | 0x4000
+    std.Uuid { hi, lo: std.uuid.VARIANT | (t.pick_any() & std.uuid.LOW_BITS) }
+}
+
+// Simplest first, for test shrinking.
+
+priv const IPV4_NETWORKS: [(u8, u8, u8); 3] = [(192, 0, 2), (198, 51, 100), (203, 0, 113)]
