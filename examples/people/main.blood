@@ -1,0 +1,31 @@
+namespace people
+
+pub fn main() -> u8 {
+    provide { std.sys.Host } {
+        let args = std.os.args()
+        if args.len() != 1 {
+            std.sys.Stdio.eprintln("usage: blood run people.main -- SEED")
+            return 2
+        }
+        try { print_people(std.text.parse_u64(args[0])?)?; 0 } catch {
+            std.sys.IoError { path, kind } => { std.sys.Stdio.eprintln("people: $path: $kind"); 1 }
+            std.Malformed | std.Overflow => { std.sys.Stdio.eprintln("people: SEED must be a whole number up to ${std.u64.MAX}"); 2 }
+        }
+    }
+}
+
+/// Prints ten people as CSV. No value can contain a comma or a quote, so none needs quoting.
+fn print_people(seed: u64) -> () needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let t = sham.seeded(seed)
+    let first = std.time.Date { year: 2025, month: 1, day: 1 }
+    let last = std.time.Date { year: 2025, month: 12, day: 31 }
+
+    std.sys.Stdio.write_out("id,name,email,city,status,joined\n")?
+    for id in 1..11u64 {
+        let p = sham.numbered_person(mut t, id)
+        let city = sham.address(mut t).city
+        let status = sham.one_of_weighted(mut t, [("active", 80), ("invited", 15), ("closed", 5)])
+        let joined = sham.date_between(mut t, first, last)
+        std.sys.Stdio.write_out("$id,${p.first_name} ${p.last_name},${p.email},$city,$status,$joined\n")?
+    }
+}

@@ -56,6 +56,9 @@ for row in 1..101u64 {
 
 Do not add values from `person`, `username` or `email` to the same unique column, as they can clash.
 
+`blood run people.main -- 42` prints ten people as CSV, using the program in
+[`examples/people`](examples/people/main.blood).
+
 ## In tests
 
 Pass a test's own `std.Tape` instead of a seed. Blood then tries several people, and shrinks a

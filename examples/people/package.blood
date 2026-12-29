@@ -1,0 +1,6 @@
+Package {
+    name: "people"
+    entry: "people.main"
+    caps: [.Env, .Stdio]
+    deps: [Dep { name: "sham", source: .Path { path: "../.." } }]
+}
