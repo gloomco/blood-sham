@@ -10,7 +10,7 @@ p.first_name    // "Eli"
 p.email         // "eli.usman262@example.com"
 ```
 
-Blood is pre-alpha and changes between releases. This version is tested with Blood 0.0.25.
+Blood is pre-alpha and changes between releases. This version is tested with Blood 0.0.26.
 
 ## Install
 
@@ -28,15 +28,17 @@ Leave out `--test` to use it outside tests.
 | Places | `address` |
 | Companies | `company`, `company_name`, `job_title` |
 | Products | `product` |
-| Dates | `date_between` |
+| Dates and times | `date_between`, `time_between` |
 | Web | `url`, `ipv4`, `uuid` |
 | Text | `word`, `title`, `sentence`, `paragraph` |
-| Your own lists | `one_of`, `one_of_weighted` |
+| Your own lists | `one_of`, `one_of_weighted`, `some_of`, `shuffled` |
+| Yes or no | `chance` |
 | Names that break things | `awkward_name`, such as `Al O'Brien` or `山田 太郎` |
 
 The parts of a record agree: a person's email comes from their name, a company's website and email
-come from its name, and a ZIP code belongs to its city. Emails and websites use domains reserved for
-examples, and phone numbers use a block reserved for fiction.
+come from its name, and a ZIP code belongs to its city. Nothing reaches a real person: emails and
+websites use domains reserved for examples, phone numbers use a block reserved for fiction, and IP
+addresses use ranges reserved for documentation.
 
 For a price, draw whole cents with `t.uint_span(499, 9999)`.
 
@@ -56,8 +58,8 @@ Do not add values from `person`, `username` or `email` to the same unique column
 
 ## In tests
 
-Pass a test's own `std.Tape` instead of a seed. Blood then tries many people, and shrinks a failure
-to simpler data:
+Pass a test's own `std.Tape` instead of a seed. Blood then tries several people, and shrinks a
+failure to simpler data:
 
 ```blood
 test "every name fits on a badge" (seed: u64, mut t: std.Tape) {
@@ -66,7 +68,8 @@ test "every name fits on a badge" (seed: u64, mut t: std.Tape) {
 }
 ```
 
-If only a long last name breaks this, the failure is reported for `Al Featherstonehaugh`.
+Blood tries eight people unless you ask for more. `blood test --seeds 1000` finds a name that is too
+long, and shrinks it to `Al Featherstonehaugh`.
 
 ## Limits
 
