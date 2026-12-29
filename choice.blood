@@ -5,7 +5,7 @@ namespace sham
 /// Not for passwords or keys.
 pub fn seeded(seed: u64) -> std.Tape { std.tape.fresh(seed) }
 
-/// One of `items`, which must not be empty. A failing test shrinks towards the first.
+/// One of `items`. A failing test shrinks towards the first.
 pub fn one_of<T: std.Clone>(mut t: std.Tape, items: [T]) -> T requires items.len() > 0 { items[t.pick(items.len())].clone() }
 
 /// One of `items`, each paired with its weight: with weights 3 and 1, the first comes up three

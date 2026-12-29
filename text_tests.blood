@@ -8,6 +8,11 @@ test "sentences start with a capital and end with a full stop" (seed: u64, mut t
     assert words >= 4 && words <= 12
 }
 
+test "paragraphs are three to six sentences" (seed: u64, mut t: std.Tape) {
+    let sentences = paragraph(mut t).split(". ").len()
+    assert sentences >= 3 && sentences <= 6
+}
+
 test "titles are two or three words, each with a capital" (seed: u64, mut t: std.Tape) {
     let words = title(mut t).split(" ")
     assert words.len() == 2 || words.len() == 3

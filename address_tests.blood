@@ -1,10 +1,11 @@
 namespace sham
 
-test "the simplest address is 1 Oak St with no unit" {
+test "the simplest address is 1 Oak St, Reno, with no unit" {
     let t = std.tape.zeros()
     let a = address(mut t)
     assert a.street == "1 Oak St"
     assert a.unit == ""
+    assert a.city == "Reno" && a.state == "NV" && a.zip == "89501"
 }
 
 test "about one address in four has a unit" {
