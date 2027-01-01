@@ -17,7 +17,7 @@ concurrency:
 
 env:
   # Weekly and manual runs use the newest Blood, to catch a release that breaks sham.
-  BLOOD_VERSION: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && 'latest' || '0.0.26' }}
+  BLOOD_VERSION: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && 'latest' || '0.0.30' }}
 
 jobs:
   test:

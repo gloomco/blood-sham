@@ -10,7 +10,7 @@ p.first_name    // "Eli"
 p.email         // "eli.usman262@example.com"
 ```
 
-Blood is pre-alpha and changes between releases. This version is tested with Blood 0.0.26.
+Blood is pre-alpha and changes between releases. This version is tested with Blood 0.0.30.
 
 ## Install
 
